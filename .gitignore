@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# local runtime state and candidate trees
+.local/
+.task-candidates/
+
+# QA screenshots belong outside the repo
+/*.png

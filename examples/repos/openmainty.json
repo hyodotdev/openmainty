@@ -1,0 +1,15 @@
+{
+  "name": "openmainty",
+  "github": "hyodotdev/openmainty",
+  "baseBranch": "main",
+  "knowledge": [
+    "README.md",
+    "docs/USAGE.md"
+  ],
+  "checks": [
+    {"name": "unit", "cmd": ["python3", "-m", "unittest", "discover", "-s", "tests"], "requires": []}
+  ],
+  "e2e": [],
+  "release": {"notes": "docs/USAGE.md"},
+  "announce": {"medium": false, "discord": false, "slack": false}
+}

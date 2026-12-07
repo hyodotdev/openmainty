@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- OpenMainty maintenance service (separate from the dashboard service
+     dev.openmainty.dashboard on port 8901).
+     Runs `sched daemon-tick` every 30 min: scans due repos, then executes
+     ONE queued item per repo whose autonomous execute mode is ON
+     (`openmainty sched auto --repo X --mode on`, dashboard control, or
+     POST /api/sched/config). Repos with execute mode OFF get read-only
+     scans only: queue fills, nothing spends quota.
+     One worker overall (atomic owner lock); bounded retries with backoff;
+     pause/cancel per repo. Logs to ~/.openmainty/maintenance.log.
+     Install: cp examples/launchd/dev.openmainty.maintenance.plist
+       ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u)
+       ~/Library/LaunchAgents/dev.openmainty.maintenance.plist -->
+<plist version="1.0"><dict>
+<key>Label</key><string>dev.openmainty.maintenance</string>
+<key>ProgramArguments</key><array><string>/Users/crossplatformkorea/Github/hyodotdev/openmainty/openmainty</string><string>sched</string><string>daemon-tick</string><string>--executor</string><string>muse</string></array>
+<key>StartInterval</key><integer>1800</integer>
+<key>EnvironmentVariables</key><dict><key>PATH</key><string>/Users/crossplatformkorea/.grok/bin:/Users/crossplatformkorea/.dotnet:/Users/crossplatformkorea/.dotnet/tools:/Users/crossplatformkorea/.local/bin:/Users/crossplatformkorea/.maestro-runner/bin:/Users/crossplatformkorea/.bun/bin:/Users/crossplatformkorea/.local/bin:/Users/crossplatformkorea/.antigravity/antigravity/bin:/Users/crossplatformkorea/.fly/bin:/opt/homebrew/bin:/Users/crossplatformkorea/.codeium/windsurf/bin:/Users/crossplatformkorea/.rbenv/shims:/Users/crossplatformkorea/Github/others/flutter/bin:/Users/crossplatformkorea/.local/bin:/Users/crossplatformkorea/.dotnet:/Users/crossplatformkorea/.dotnet/tools:/Users/crossplatformkorea/.local/bin:/Users/crossplatformkorea/.bun/bin:/Users/crossplatformkorea/vega/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/crossplatformkorea/Library/Android/sdk/emulator:/Users/crossplatformkorea/Library/Android/sdk/platform-tools:/Users/crossplatformkorea/.maestro/bin:/Users/crossplatformkorea/.maestro/bin</string></dict>
+<key>RunAtLoad</key><true/>
+<key>StandardOutPath</key><string>/Users/crossplatformkorea/.openmainty/maintenance.log</string>
+<key>StandardErrorPath</key><string>/Users/crossplatformkorea/.openmainty/maintenance.log</string>
+</dict></plist>

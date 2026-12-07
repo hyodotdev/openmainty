@@ -1,0 +1,15 @@
+{
+  "name": "nitro-sound",
+  "github": "hyochan/react-native-nitro-sound",
+  "baseBranch": "main",
+  "knowledge": [
+    "AGENTS.md"
+  ],
+  "checks": [
+    {"name": "typecheck", "cmd": ["yarn", "typecheck"], "requires": []},
+    {"name": "unit", "cmd": ["yarn", "test"], "requires": []}
+  ],
+  "e2e": [],
+  "release": {"notes": "CHANGELOG.md"},
+  "announce": {"medium": true, "discord": true, "slack": false}
+}
