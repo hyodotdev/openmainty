@@ -1,0 +1,17 @@
+{
+  "name": "calendar",
+  "github": "hyochan/flutter_calendar_carousel",
+  "baseBranch": "main",
+  "knowledge": [
+    "AGENTS.md"
+  ],
+  "checks": [
+    {"name": "analyze", "cmd": ["flutter", "analyze"], "requires": []},
+    {"name": "unit", "cmd": ["flutter", "test"], "requires": []}
+  ],
+  "e2e": [
+    {"name": "example-tests", "cmd": ["sh", "-c", "cd example && flutter test"], "requires": []}
+  ],
+  "release": {"notes": "CHANGELOG.md"},
+  "announce": {"medium": true, "discord": false, "slack": false}
+}
